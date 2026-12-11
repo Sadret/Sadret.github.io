@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sadret – OpenRCT2 plugins and tools</title>
+	<meta name="description" content="OpenRCT2 plugins such as the Scenery Manager, Price Manager and WorldPainter, web tools and open-source contributions by Sadret.">
+	<link rel="canonical" href="https://sadret.github.io/">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://sadret.github.io/">
+	<meta property="og:title" content="Sadret – OpenRCT2 plugins and tools">
+	<meta property="og:description" content="Plugins, web tools and open-source contributions by Sadret.">
+	<meta property="og:image" content="https://avatars.githubusercontent.com/u/15895532?v=4&amp;s=400">
+	<meta name="twitter:card" content="summary">
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+
+<body>
+	<svg width="0" height="0" class="sprite" aria-hidden="true">
+		<!-- interface -->
+		<symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+		<symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z"/></symbol>
+		<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5v-9A1.5 1.5 0 0 1 4.5 5z"/></symbol>
+		<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+		<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+		<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m7 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+		<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+		<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+		<symbol id="i-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4m2-2.5L10.5 6 13 8.5"/></symbol>
+		<!-- projects -->
+		<symbol id="p-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+		<symbol id="p-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7l8.6 8.6a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8.5" cy="8.5" r="1.4"/></symbol>
+		<symbol id="p-gauge" viewBox="0 0 24 24"><path d="M4 17.5a8 8 0 0 1 16 0"/><path d="M12 9.5v1.8M6.3 11.8l1.3 1.3M17.7 11.8l-1.3 1.3"/><path d="m12 17.5 3.5-4"/><circle cx="12" cy="17.5" r="1.2"/></symbol>
+		<symbol id="p-mountain" viewBox="0 0 24 24"><path d="m2.5 19.5 6.5-11 4 6.5 2.5-3.5 6 8z"/><circle cx="17.5" cy="6" r="2"/></symbol>
+		<symbol id="p-layers" viewBox="0 0 24 24"><path d="M12 3.5 3 8l9 4.5L21 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></symbol>
+		<symbol id="p-blocks" viewBox="0 0 24 24"><rect x="3" y="6" width="6" height="6" rx="1"/><rect x="9" y="6" width="6" height="6" rx="1"/><rect x="15" y="6" width="6" height="6" rx="1"/><rect x="9" y="12" width="6" height="6" rx="1"/></symbol>
+		<symbol id="p-flag" viewBox="0 0 24 24"><path d="M5.5 21V4"/><path d="M5.5 4.5h11l-2.5 4 2.5 4h-11"/></symbol>
+		<symbol id="p-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6c5 0 5 6 10 6M7 18c5 0 5-6 10-6"/></symbol>
+		<symbol id="p-translate" viewBox="0 0 24 24"><path d="M3.5 5.5h9M8 3.5v2M10.5 5.5c-.5 3.5-3 6.5-6.5 8M6 8.5c1.2 2.2 3.2 4 5.5 5"/><path d="m12.5 20.5 4-9.5 4 9.5M14 17h5"/></symbol>
+		<symbol id="p-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+		<symbol id="p-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+		<symbol id="p-drop" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.4-6 10.8a6 6 0 0 0 12 0c0-4.4-6-10.8-6-10.8z"/></symbol>
+		<symbol id="p-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+	</svg>
+
+	<a class="skip" href="#plugins">Skip to projects</a>
+
+	<nav class="topbar" aria-label="Main">
+		<div class="wrap topbar-inner">
+			<a class="brand" href="#top">
+				<img src="favicon.svg" width="22" height="22" alt="">
+				<span>Sadret</span>
+			</a>
+			<ul>
+				<li><a href="#plugins">Plugins</a></li>
+				<li><a href="#tools">Web tools</a></li>
+				<li><a href="#more">More</a></li>
+				<li><a href="#contributions">Contributions</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<header class="hero" id="top">
+		<div class="wrap hero-inner">
+			<img class="avatar" src="https://avatars.githubusercontent.com/u/15895532?v=4&amp;s=256" width="128" height="128" alt="">
+			<div class="hero-text">
+				<h1>Sadret</h1>
+				<p class="lead">I make plugins and tools for <a href="https://openrct2.io">OpenRCT2</a>, the open-source re-implementation of RollerCoaster Tycoon&nbsp;2, and contribute to its plugin API.</p>
+				<div class="hero-links">
+					<a class="btn" href="https://github.com/Sadret"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+					<a class="btn" href="https://www.youtube.com/@sadret"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>YouTube</a>
+					<button class="btn" type="button" data-copy="sadret" title="Copy my Discord username"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Discord: <span data-copy-label aria-live="polite">sadret</span></span></button>
+					<a class="btn" href="#support"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Support me</a>
+				</div>
+			</div>
+		</div>
+		<div class="wrap">
+			<dl class="stats">
+				<div><dt>Plugin downloads</dt><dd data-total="downloads" data-value="62725">62.7K</dd></div>
+				<div><dt>Stars on GitHub</dt><dd data-total="stars" data-value="171">171</dd></div>
+				<div><dt>Merged PRs to OpenRCT2</dt><dd>60+</dd></div>
+				<div><dt>Open-source projects</dt><dd data-total="projects" data-value="12">12</dd></div>
+			</dl>
+		</div>
+	</header>
+
+	<main>
+		<section class="section" id="plugins" aria-labelledby="plugins-title">
+			<div class="wrap">
+				<div class="section-head">
+					<p class="eyebrow">OpenRCT2</p>
+					<h2 id="plugins-title">Plugins</h2>
+					<p>Tools and games that run inside OpenRCT2. All of them are free and open source under the GPL-3.0.</p>
+				</div>
+
+				<div class="grid grid-2">
+					<article class="card" data-repo="openrct2-scenery-manager" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-copy"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-scenery-manager">Scenery Manager</a></h3>
+								<p class="repo">openrct2-scenery-manager · TypeScript</p>
+							</div>
+						</div>
+						<p class="desc">Copy and paste scenery, with many more features. Keep your creations in a template library, scatter random scenery with a brush, line footpaths with benches and lamps, and search and replace elements across the whole map.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v2.0.9</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="21578">21,578</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="57">57</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-scenery-manager/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-scenery-manager"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card" data-repo="openrct2-price-manager" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-tag"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-price-manager">Price Manager</a></h3>
+								<p class="repo">openrct2-price-manager · TypeScript</p>
+							</div>
+						</div>
+						<p class="desc">Manages prices for park entry, rides and shops and updates them every in-game day: ‘good value’ ride prices, free transport rides, umbrellas at full price when it rains and park fees bound by guest cash. Based on mgovea’s Ride Price Manager.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v1.1.7</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="25150">25,150</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="54">54</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-price-manager/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-price-manager"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card" data-repo="openrct2-soft-guest-cap-calculator" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-gauge"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-soft-guest-cap-calculator">Soft Guest Cap Calculator</a></h3>
+								<p class="repo">openrct2-soft-guest-cap-calculator · JavaScript</p>
+							</div>
+						</div>
+						<p class="desc">Calculates your park’s soft guest cap, the number of guests above which far fewer new guests arrive, and tells you whenever it changes. Press <kbd>C</kbd> to check it at any time.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v2.0.3</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="12560">12,560</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="33">33</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-soft-guest-cap-calculator/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-soft-guest-cap-calculator"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card" data-repo="openrct2-worldpainter" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-mountain"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-worldpainter">WorldPainter</a></h3>
+								<p class="repo">openrct2-worldpainter · TypeScript</p>
+							</div>
+						</div>
+						<p class="desc">Landscaping and terraforming: raise hills and dig valleys with a click, sculpt mountains to the height you want, and smooth, flatten or roughen the terrain, with adjustable tool shape, size and rotation.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v1.0.1</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="2568">2,568</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="14">14</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-worldpainter/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-worldpainter"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div class="grid grid-3">
+					<article class="card card--compact" data-repo="openrct2-scenery-group-loader" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-layers"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-scenery-group-loader">Scenery Group Loader</a></h3>
+								<p class="repo">openrct2-scenery-group-loader</p>
+							</div>
+						</div>
+						<p class="desc">Load and unload scenery groups with a click. Unload a group’s unused objects to stay under the object limit while keeping the group in the scenery menu.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v1.0.1</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="164">164</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="1">1</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-scenery-group-loader/releases/latest" aria-label="Download Scenery Group Loader"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-scenery-group-loader" aria-label="Scenery Group Loader source code"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card card--compact" data-repo="openrct2-rctris" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-blocks"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-rctris">RCTris</a></h3>
+								<p class="repo">openrct2-rctris</p>
+							</div>
+						</div>
+						<p class="desc">A falling-block puzzle game inspired by Tetris, played in an OpenRCT2 window, with sprint and marathon modes and configurable controls.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v1.0.1</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="155">155</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="2">2</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-rctris/releases/latest" aria-label="Download RCTris"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-rctris" aria-label="RCTris source code"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card card--compact" data-repo="openrct2-minesweeper" data-releases>
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-flag"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-minesweeper">Minesweeper</a></h3>
+								<p class="repo">openrct2-minesweeper</p>
+							</div>
+						</div>
+						<p class="desc">Classic Minesweeper inside the game, with five grid sizes, three difficulties and a highscore table.</p>
+						<div class="card-foot">
+							<dl class="meta">
+								<div><dt class="sr">Latest version</dt><dd class="version" data-stat="version">v1.0.0</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="sr">Downloads</span></dt><dd data-stat="downloads" data-value="550">550</dd></div>
+								<div><dt><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Stars</span></dt><dd data-stat="stars" data-value="7">7</dd></div>
+							</dl>
+							<div class="actions">
+								<a class="btn primary" data-download href="https://github.com/Sadret/openrct2-minesweeper/releases/latest" aria-label="Download Minesweeper"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-minesweeper" aria-label="Minesweeper source code"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<aside class="install" aria-label="How to install a plugin">
+					<p><strong>Installing a plugin:</strong> download the <code>.js</code> file from the plugin’s latest release and save it in the <code>plugin</code> folder of your OpenRCT2 user directory, on Windows usually <code>Documents\OpenRCT2\plugin</code>. Then start OpenRCT2 and open a park. Keep only one version of each plugin in that folder.</p>
+					<p><strong>Bugs and ideas:</strong> open an issue in the plugin’s repository on GitHub, or message me on Discord, username <code>sadret</code>.</p>
+				</aside>
+			</div>
+		</section>
+
+		<section class="section" id="tools" aria-labelledby="tools-title">
+			<div class="wrap">
+				<div class="section-head">
+					<p class="eyebrow">In the browser</p>
+					<h2 id="tools-title">Web tools</h2>
+					<p>Small apps that run in your browser, nothing to install.</p>
+				</div>
+
+				<div class="grid grid-2">
+					<article class="card card--tool" data-repo="train-valley-2">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-flow"/></svg></span>
+							<div>
+								<h3><a href="https://sadret.github.io/train-valley-2/">Train Valley 2 Resource Flow Visualiser</a></h3>
+								<p class="repo">train-valley-2 · TypeScript</p>
+							</div>
+						</div>
+						<p class="desc">Plan the production chains of a Train Valley&nbsp;2 level. Enter the factories and how much of each resource you need, and the visualiser shows how much every factory has to produce and how to split it into trains. A helper script can load the level straight from the running game.</p>
+						<div class="card-foot">
+							<div class="actions">
+								<a class="btn primary" href="https://sadret.github.io/train-valley-2/"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>Open the app</a>
+								<a class="btn" href="https://github.com/Sadret/train-valley-2"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card card--tool" data-repo="openrct2-translate">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-translate"/></svg></span>
+							<div>
+								<h3><a href="https://sadret.github.io/openrct2-translate/">OpenRCT2 Translation Helper</a></h3>
+								<p class="repo">openrct2-translate · TypeScript</p>
+							</div>
+						</div>
+						<p class="desc">For OpenRCT2 translators: choose your language and an open localisation issue, translate its missing strings next to the English original, then commit them and open a pull request against OpenRCT2/Localisation, all from the browser.</p>
+						<div class="card-foot">
+							<div class="actions">
+								<a class="btn primary" href="https://sadret.github.io/openrct2-translate/"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>Open the app</a>
+								<a class="btn" href="https://github.com/Sadret/openrct2-translate"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="more" aria-labelledby="more-title">
+			<div class="wrap">
+				<div class="section-head">
+					<p class="eyebrow">Code &amp; notes</p>
+					<h2 id="more-title">Libraries and smaller projects</h2>
+					<p>Building blocks for plugin developers, notes on the plugin API and early experiments.</p>
+				</div>
+
+				<div class="grid grid-3" id="more-projects">
+					<article class="card card--compact card--plain" data-repo="openrct2-lib-persistence">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-database"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-lib-persistence">Persistence Library</a></h3>
+								<p class="repo">openrct2-lib-persistence</p>
+							</div>
+						</div>
+						<p class="desc">A TypeScript library that gives plugins a file system of folders and files for user-generated data, such as Scenery Manager templates, stored in <code>plugin.store.json</code>.</p>
+						<div class="card-foot">
+							<div class="actions">
+								<a class="btn" href="https://github.com/Sadret/openrct2-lib-persistence" aria-label="Persistence Library source code"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card card--compact card--plain" data-repo="openrct2-plugin-wiki">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-book"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-plugin-wiki/wiki">Plugin Wiki</a></h3>
+								<p class="repo">openrct2-plugin-wiki</p>
+							</div>
+						</div>
+						<p class="desc">Notes on the OpenRCT2 plugin API for plugin authors, including game actions and date and time.</p>
+						<div class="card-foot">
+							<div class="actions">
+								<a class="btn" href="https://github.com/Sadret/openrct2-plugin-wiki/wiki"><svg class="ico" aria-hidden="true"><use href="#p-book"/></svg>Read the wiki</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="card card--compact card--plain" data-repo="openrct2-floodfill">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-drop"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/Sadret/openrct2-floodfill">Floodfill</a></h3>
+								<p class="repo">openrct2-floodfill</p>
+							</div>
+						</div>
+						<p class="desc">A small plugin script that flood-fills connected, flat land you own with copies of a tile element.</p>
+						<div class="card-foot">
+							<div class="actions">
+								<a class="btn" href="https://github.com/Sadret/openrct2-floodfill" aria-label="Floodfill source code"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="contributions" aria-labelledby="contributions-title">
+			<div class="wrap">
+				<div class="section-head">
+					<p class="eyebrow">Upstream</p>
+					<h2 id="contributions-title">Open-source contributions</h2>
+					<p>Besides my own projects, I work on OpenRCT2 itself.</p>
+				</div>
+
+				<div class="grid grid-2">
+					<article class="card card--contrib">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#i-pr"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/OpenRCT2/OpenRCT2">OpenRCT2</a></h3>
+								<p class="repo">OpenRCT2/OpenRCT2 · C++</p>
+							</div>
+							<p class="big"><strong>60+</strong> merged PRs</p>
+						</div>
+						<p class="desc">Since 2020, mostly on the plugin API: giving plugins access to tile element data, game actions and banners, fixing custom windows, and keeping the <code>openrct2.d.ts</code> type definitions in line with the game.</p>
+						<a class="more" href="https://github.com/OpenRCT2/OpenRCT2/pulls?q=is%3Apr+author%3ASadret+is%3Amerged">My merged pull requests<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+					</article>
+
+					<article class="card card--contrib">
+						<div class="card-head">
+							<span class="icon" aria-hidden="true"><svg class="ico"><use href="#p-translate"/></svg></span>
+							<div>
+								<h3><a href="https://github.com/OpenRCT2/Localisation">OpenRCT2 Localisation</a></h3>
+								<p class="repo">OpenRCT2/Localisation</p>
+							</div>
+							<p class="big"><strong>4</strong> languages</p>
+						</div>
+						<p class="desc">New strings and fixes for the German and Swedish translations, plus updates to Danish and French. I also fixed small issues in <a href="https://github.com/Basssiiie/OpenRCT2-FlexUI">OpenRCT2-FlexUI</a> and <a href="https://github.com/DefinitelyTyped/DefinitelyTyped">DefinitelyTyped</a>.</p>
+						<a class="more" href="https://github.com/OpenRCT2/Localisation/pulls?q=is%3Apr+author%3ASadret+is%3Amerged">My merged pull requests<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer" id="support">
+		<div class="wrap">
+			<div class="support">
+				<div>
+					<h2>Support my work</h2>
+					<p>If my plugins save you time or bring you joy, a star on GitHub helps, and so does a coffee.</p>
+				</div>
+				<div class="support-links">
+					<a class="btn" href="https://ko-fi.com/sadret">Ko-fi</a>
+					<a class="btn" href="https://github.com/sponsors/Sadret">GitHub Sponsors</a>
+					<a class="btn" href="https://www.buymeacoffee.com/SadretGaming">Buy Me a Coffee</a>
+					<a class="btn" href="https://paypal.me/SadretGaming">PayPal</a>
+				</div>
+			</div>
+			<p class="fineprint">© 2026 Sadret ·<a href="https://github.com/Sadret">github.com/Sadret</a> · Versions, downloads and stars are loaded from GitHub.</p>
+		</div>
+	</footer>
+</body>
+
+</html>
